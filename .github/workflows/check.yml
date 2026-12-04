@@ -1,0 +1,27 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkout:
+    strategy:
+      matrix:
+        depth: [1, 0]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608 # v4.1.0
+        with:
+          fetch-depth: ${{ matrix.depth }}
+      - run: |
+          git rev-parse --show-object-format
+          git rev-parse HEAD
+          git log --oneline -3
+          echo "event sha: $GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/checkout@v7
+        with:
+          path: latest
+          fetch-depth: 0
+      - run: git -C latest rev-parse HEAD && git -C latest tag -l

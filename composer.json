@@ -1,0 +1,8 @@
+{
+    "name": "xenforo/sha256-scratch",
+    "description": "Throwaway package for checking SHA-256 repository support. Not for use.",
+    "type": "php-ext",
+    "license": "MIT",
+    "require": { "php": ">=8.1" },
+    "php-ext": { "extension-name": "sha256scratch" }
+}
